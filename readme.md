@@ -97,8 +97,6 @@ Causal mask ensures tokens only attend to previous tokens.
 
 * Model trained on next-token prediction.
 * Best model is saved automatically
-![](static\loss.png)
-
 
 
 ## Example Input → Output
@@ -145,3 +143,42 @@ The project includes a function:
 
 
 This helps interpret how the model focuses on previous words.
+
+## Ablation Study
+
+After training a normal LSTM+attention I decided to train a LSTM vs LSTMAttention model.
+
+### 10 Epochs
+
+In this I tried to train a LSTM vs LSTM + Attention Model for 10 epochs and tried to understand the Train PPL vs Val PPL here
+
+At 10th Epoch:
+
+
+| Model     | Train PPL                         | Val PPL|
+| ------------- | ---------------------------- | ---|
+| LSTM | 93.79                            |310.57|
+| LSTM + Attention    | 44.38                            |615.59|
+
+The best models which were saved:
+| Model     | Val PPL                         |
+| ------------- | ---------------------------- |
+| LSTM | 296.1750                          |
+| LSTM + Attention    | 305.2391            |
+
+### 150 Epochs
+By this point the model was severely overfitted to the point at which it became funny. The model learned shortcuts like spamming `<UNK>` everywhere. 
+
+At 150th Epoch:
+
+
+| Model     | Train PPL                         | Val PPL|
+| ------------- | ---------------------------- | ---|
+| LSTM | 1.65                             |897115.31|
+| LSTM + Attention    | 0.9918                            |1005979008.00|
+
+The best models which were saved:
+| Model     | Val PPL                         |
+| ------------- | ---------------------------- |
+| LSTM | 296.1405                         |
+| LSTM + Attention    | 305.3325          |
