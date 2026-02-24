@@ -140,8 +140,10 @@ The project includes a function:
 ```
 <BOS> juliet whom the people admired after many words she wept <EOS>
 ```
-![](static\output.png)
-
+<figure>
+  <img src="static\output.png" alt="Training loss curves on ">
+  <figcaption>Loss Curves of Single Block Model</figcaption>
+</figure>     
 
 
 This helps interpret how the model focuses on previous words.
